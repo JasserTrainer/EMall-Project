@@ -1,0 +1,167 @@
+﻿@model IEnumerable<_2_EMall_Project.Models.Store>;
+@{
+	Layout = null;
+	var list = ViewBag.types as List<_2_EMall_Project.Models.Category>;
+}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<title>Admin Dashboard</title>
+	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+	<link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i">
+	<link rel="stylesheet" href="~/assets/css/ready.css">
+	<link rel="stylesheet" href="~/assets/css/demo.css">
+</head>
+<body>
+	<div class="wrapper">
+		<div class="main-header">
+			<div class="logo-header">
+				<a asp-action="ManageStores" class="logo">
+					Admin Dashboard
+				</a>
+			</div>
+		</div>
+		<div class="sidebar">
+			<div class="scrollbar-inner sidebar-wrapper">
+				<ul class="nav">
+					<li class="nav-item active">
+						<a asp-action="ManageStores">
+							<i class="la la-dashboard"></i>
+							<p>Manage Stores</p>
+							<span class="badge badge-count"></span>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a asp-action="ManagePannerImage">
+							<i class="la la-dashboard"></i>
+							<p>Manage Panner Image</p>
+							<span class="badge badge-count"></span>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a asp-action="ManageCategory">
+							<i class="la la-dashboard"></i>
+							<p>Manage Category</p>
+							<span class="badge badge-count"></span>
+						</a>
+					</li>
+					<li class="nav-item">
+						<a asp-action="ManageBrands">
+							<i class="la la-dashboard"></i>
+							<p>Manage Brands</p>
+							<span class="badge badge-count"></span>
+						</a>
+					</li>
+					<li class="nav-item update-pro">
+						<a asp-action="Logout" class="btn">
+							<p>Logout</p>
+						</a>
+					</li>
+					
+				</ul>
+			</div>
+		</div>
+		<div class="main-panel">
+			
+			<div class="card">
+				<div class="card-header">
+					<br />
+					<br />
+					<br />
+					<div class="card-title">Available Stores</div>
+
+					<a class="btn btn-outline-info" style="float:inline-end;" asp-action="CreateStores">Create New Stores</a>
+				</div>
+				<div class="card-body">
+					
+					<div class="table-responsive">
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Service Name</th>
+									<th colspan="2">Service Description</th>
+									<th colspan="3">Actions</th>
+									
+								</tr>
+							</thead>
+							<tbody>
+								@foreach(var item in Model)
+								{
+									<tr>
+										<td>@item.StoreId</td>
+										<td>@item.Name</td>
+										<td colspan="2">@item.Description</td>
+										<td><a class="btn btn-outline-success" asp-action="UpdateStores" asp-route-Id="@item.StoreId" style="float:inline-end;">Edit</a></td>
+										<td><a class="btn btn-outline-danger" asp-action="DeleteStores" asp-route-Id="@item.StoreId" style="float:inline-end;">Delete</a></td>
+										<td><a class="btn btn-outline-info" asp-action="ManageProduct" asp-route-serviceId="@item.StoreId" style="float:inline-end;">View Products</a></td>
+									</tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		
+		</div>
+	</div>
+	<div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-lg">
+			<div class="modal-content" style="padding:5px;">
+				<div class="col-md-12">
+					<form asp-action="CreateServices" method="post" enctype="multipart/form-data">
+						<div class="card">
+						
+						<div class="card-header">
+							<div class="card-title">Create New Services</div>
+						</div>
+						<div class="card-body">
+							<div class="form-group">
+								<label for="pillInput">Service Name</label>
+									<input type="text" class="form-control input-pill" name="name"  placeholder="Service Name">
+							</div>
+							<div class="form-group">
+								<label for="pillSelect">Service Type</label>
+									<select class="form-control input-pill" id="pillSelect" name="serviceTypeId">
+									<option value="null" disabled selected>Select Service Type</option>
+									@foreach (var item in list)
+									{
+										<option value="@item.CategoryId">@item.Name</option>
+									}
+								</select>
+							</div>
+							<div class="form-group">
+								<label for="pillInput">Service Description</label>
+									<input type="text" class="form-control input-pill" name="desc"  placeholder="Service Description">
+							</div>
+								<div class="form-group">
+									<label for="pillInput">Service Image</label>
+									<input type="file" class="form-control input-pill" name="image"  placeholder="">
+								</div>
+						</div>
+						<div class="card-action">
+							<button class="btn btn-success" type="submit">Submit</button>
+							<button class="btn btn-danger" asp-action="ManageStores">Cancel</button>
+						</div>
+					</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+<script src="~/assets/js/core/jquery.3.2.1.min.js"></script>
+<script src="~/assets/js/plugin/jquery-ui-1.12.1.custom/jquery-ui.min.js"></script>
+<script src="~/assets/js/core/popper.min.js"></script>
+<script src="~/assets/js/core/bootstrap.min.js"></script>
+<script src="~/assets/js/plugin/chartist/chartist.min.js"></script>
+<script src="~/assets/js/plugin/chartist/plugin/chartist-plugin-tooltip.min.js"></script>
+<script src="~/assets/js/plugin/jquery-mapael/jquery.mapael.min.js"></script>
+<script src="~/assets/js/plugin/jquery-mapael/maps/world_countries.min.js"></script>
+<script src="~/assets/js/plugin/chart-circle/circles.min.js"></script>
+<script src="~/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+<script src="~/assets/js/ready.min.js"></script>
+<script src="~/assets/js/demo.js"></script>
+</html>

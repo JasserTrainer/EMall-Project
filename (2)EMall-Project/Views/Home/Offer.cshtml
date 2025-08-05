@@ -1,0 +1,75 @@
+﻿@model IEnumerable<_2_EMall_Project.DTO.Offer.OfferDTORes>;
+@{
+    Layout = "_Layout";
+    var counts = ViewBag.PagesCount;
+    var inc = 1;
+    var title = ViewBag.Title;
+    
+}
+<div class="panner">
+    <h1 style="font-family:'Times New Roman', Times, serif;color:white;">
+        @title
+    </h1>
+</div>
+<br />
+<br />
+<div class="container">
+    <div class="row justify-content-center" style="text-align:center">
+        @if (Model != null)
+        {
+            @if (Model.Count() >= 1)
+            {
+
+
+                @foreach (var offer in Model)
+                {
+                    <div class="col-lg-4 col-md-12 col-sm-12" style="padding:5px;border-radius:10px;height:500px;">
+                        <div class="card" style="width: 19rem;">
+                            <img src="@offer.ImagePath" class="card-img-top" alt="..." height="200">
+                            <div class="card-body" style="height:330px;">
+                                <h5 class="card-title">@offer.Name</h5>
+                                <p class="card-text">@offer.Description</p>
+                                <p class="card-text"> Was <del>@offer.Price JOD</del></p>
+                                <p class="card-text"> Now @offer.PriceNew JOD</p>
+                                <p class="card-text">Available Until : @offer.EndDate</p>
+                                <a asp-action="AddToMyCart" asp-route-productId="@offer.ProductId" class="btn btn-danger">Add To Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            }
+            else
+            {
+                <div><h6>There's No Available Items Now</h6></div>
+            }
+        }
+        else
+        {
+            <div><h6>There's No Available Items Now</h6></div>
+        }
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="row justify-content-center" style="text-align:center">
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a asp-action="Index" class="btn btn-outline-danger" style="margin-right:8px"><<</a>
+                </li>
+                @while (counts >= 0)
+                {
+                    <li class="page-item">
+                        <a class="page-link text-danger"
+                           asp-action="Offer"
+                           asp-route-pageNumber="@inc">@inc</a>
+                    </li>
+                    counts--;
+                    inc++;
+                }
+            </ul>
+        </nav>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+	<title>Login</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<link rel="stylesheet" href="~/LoginTempo/css/style.css">
+
+</head>
+<body>
+	<section class="ftco-section">
+		<div class="row justify-content-center">
+			<div class="col-md-7 col-lg-5">
+				<div class="login-wrap p-4 p-md-5">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<span class="fa fa-user-o"></span>
+					</div>
+					<h3 class="text-center mb-4">Register</h3>
+					<form action="Register" class="login-form" method="post">
+						<div class="form-group">
+							<label>Username</label>
+							<input type="text" class="form-control rounded-left" placeholder="Username" name="email" required>
+						</div>
+						<div class="form-group">
+							<label>Password</label>
+							<input type="password" class="form-control rounded-left" placeholder="Password" name="password" required>
+						</div>
+						<div class="form-group">
+							<label>Phone</label>
+							<input type="text" class="form-control rounded-left" placeholder="phone" name="phone" required>
+						</div>
+						<div class="form-group">
+							<label>Full Name</label>
+							<input type="text" class="form-control rounded-left" placeholder="name" name="name" required>
+						</div>
+						<div class="form-group">
+							<label>Full Name</label>
+							<input type="text" class="form-control rounded-left" placeholder="name" name="name" required>
+						</div>
+						<div class="form-group">
+							<label>VISA</label>
+							<input type="text" class="form-control rounded-left" placeholder="visa" name="visa" required>
+						</div>
+						<div class="form-group">
+							<label>cvv2</label>
+							<input type="text" maxlength="3" class="form-control rounded-left" placeholder="cvv2" name="cvv2" required>
+						</div>
+						<div class="form-group">
+							<label>Visa Expire Date</label>
+							<input type="date" class="form-control rounded-left" placeholder="date" name="date" required>
+						</div>
+						<div class="form-group">
+							<button type="submit" class="form-control btn btn-primary rounded submit px-3">Create New Account</button>
+							<br />
+							<br />
+							<a asp-action="Login" class="form-control btn btn-outline-primary rounded submit px-3">Have An Account</a>
+						</div>
+
+					</form>
+				</div>
+			</div>
+		</div>
+
+	</section>
+
+	<script src="~/LoginTempo/js/jquery.min.js"></script>
+	<script src="~/LoginTempo/js/popper.js"></script>
+	<script src="~/LoginTempo/js/bootstrap.min.js"></script>
+	<script src="~/LoginTempo/js/main.js"></script>
+
+</body>
+</html>
+

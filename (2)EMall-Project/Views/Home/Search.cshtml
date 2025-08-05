@@ -1,0 +1,105 @@
+﻿@model Tuple<List<_2_EMall_Project.Models.Product>,List<_2_EMall_Project.Models.Store>
+,List<_2_EMall_Project.Models.Brand>>;
+@{
+    Layout = "_Layout";
+    var counts = ViewBag.PagesCount;
+    var title = ViewBag.Title;
+    
+}
+<div class="panner">
+    <h1 style="font-family:'Times New Roman', Times, serif;color:white;">
+        @title
+    </h1>
+</div>
+<br />
+<br />
+<div class="container">
+    <div class="row justify-content-center" style="text-align:center">
+        @if (Model.Item1 != null || Model.Item2 != null || Model.Item3 != null)
+        {
+            @if (Model.Item1 != null)
+            {
+                @if (Model.Item1.Count() >= 1)
+                {
+                    @foreach (var product in Model.Item1)
+                    {
+                        <div class="col-lg-4 col-md-12 col-sm-12" style="padding:5px;border-radius:10px;height:500px;">
+                            <div class="card" style="width: 19rem;">
+                                <img src="@product.ImagePath" class="card-img-top" alt="..." height="200">
+                                <div class="card-body" style="height:280px;">
+                                    <h5 class="card-title">@product.Name</h5>
+                                    <p class="card-text">@product.Description</p>
+                                    <p class="card-text">@product.Price JOD</p>
+                                    <a href="" target="_blank" class="btn btn-danger">Order Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                }
+            }
+            <br />
+            <hr />
+            @if (Model.Item2 != null)
+            {
+                @if (Model.Item2.Count() >= 1)
+            {
+                    @foreach (var store in Model.Item2)
+                {
+                    <div class="col-lg-4 col-md-12 col-sm-12" style="padding:5px;border-radius:10px;height:350px;">
+                        <div class="card" style="width: 19rem;">
+                                <img src="@store.ImagePath" class="card-img-top" alt="..." height="200">
+                            <div class="card-body" style="height:240px;">
+                                    <h5 class="card-title">@store.Name</h5>
+                                    <p class="card-text">@store.Description</p>
+                                    <a asp-action="Products"
+                                       asp-route-storeId="@store.StoreId" class="btn btn-danger">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            }                
+            }
+            <br />
+            <hr />
+            @if (Model.Item3 != null)
+            {
+                @if (Model.Item3.Count() >= 1)
+                {
+                    @foreach (var brand in Model.Item3)
+                    {
+                        <div class="col-lg-4 col-md-12 col-sm-12" style="padding:5px;border-radius:10px;height:300px;">
+                            <div class="card" style="width: 19rem;">
+                                <img src="@brand.ImagePath" class="card-img-top" alt="..." height="200">
+                                <div class="card-body" style="height:150px;">
+                                    <h5 class="card-title">@brand.Name</h5>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                }
+            }
+
+        }
+        else
+        {
+            <div><h6>There's No Available Items Now</h6></div>
+        }
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <div class="row justify-content-center" style="text-align:center">
+        <nav aria-label="Page navigation example">
+            <ul class="pagination">
+                <li class="page-item">
+                    <a asp-action="Index" class="btn btn-outline-danger" style="margin-right:8px"><<</a>
+                </li>
+                
+            </ul>
+        </nav>
+    </div>
+</div>
